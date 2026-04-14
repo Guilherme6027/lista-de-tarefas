@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lista de tarefas</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+  }
+  .container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+  h1 {
+    text-align: center;
+  }
+  input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+  }
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  li {
+    background: #e0e0e0;
+    padding: 8px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+  button {
+    background: #ff4d4d;
+    border: none;
+    color: white;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Lista de tarefas</h1>
+  <input type="text" id="tarefaInput" placeholder="Adicionar tarefa...">
+  <ul id="listaTarefas"></ul>
+</div>
+
+<script>
+  const input = document.getElementById('tarefaInput');
+  const lista = document.getElementById('listaTarefas');
+
+  // Carregar tarefas do localStorage
+  const tarefasGuardadas = JSON.parse(localStorage.getItem('tarefas')) || [];
+  tarefasGuardadas.forEach(t => criarTarefa(t));
+
+  // Adicionar nova tarefa
+  input.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter' && input.value.trim() !== '') {
+      criarTarefa(input.value);
+      input.value = '';
+      guardarTarefas();
+    }
+  });
+
+  function criarTarefa(texto) {
+    const li = document.createElement('li');
+    li.textContent = texto;
+    const btn = document.createElement('button');
+    btn.textContent = 'Apagar';
+    btn.onclick = () => {
+      li.remove();
+      guardarTarefas();
+    };
+    li.appendChild(btn);
+    lista.appendChild(li);
+  }
+
+  function guardarTarefas() {
+    const tarefas = [];
+    lista.querySelectorAll('li').forEach(li => {
+      tarefas.push(li.firstChild.textContent);
+    });
+    localStorage.setItem('tarefas', JSON.stringify(tarefas));
+  }
+</script>
+</body>
+</html>
